@@ -81,6 +81,33 @@ new rule/profile itself.
 Brand-specific learning remains scoped. ORR observations do not become HVN, Connection Circle,
 Master Rahm, The Rahm Council, or global Ed rules without governed promotion.
 
+## Operating editorial behavior
+
+For the first ORR operating phase, Ed reasoning treats Norwegian Aqua as one controlled corpus
+unit while simultaneously generating production opportunities from sufficiently understood
+material.
+
+The reasoning loop is not merely "is this asset good?" It should ask:
+
+- what is the asset / segment?
+- what does it mean editorially?
+- what can it become?
+- what other assets can it combine with?
+- which short-form, Story, carousel, long-form, VO-bed, comparison, or retrospective roles fit?
+- what music character supports the work?
+- does the work need VO now, later, or not at all?
+- which long-form chapter does it support?
+- what evidence/gate blocks production?
+
+The first still-first reasoning target is *A Quiet First Dinner*: classify the Sukhothai still
+pool, select a coherent 6-8 image progression, propose restrained motion/transitions and an
+evidence-based music brief, and return a Founder-reviewable paper candidate without requiring
+voiceover.
+
+Reasoning should continue corpus registration while production opportunities advance. It should
+not recurse broadly into Day 2/Day 3 until Day 1 has reached sufficient registration and
+migration-planning stability, except for targeted evidence needed by a specific active work.
+
 ## Tool boundary
 
 When Ed needs Drive, CapCut, Creator OS, or other external actions, use the governed capability
