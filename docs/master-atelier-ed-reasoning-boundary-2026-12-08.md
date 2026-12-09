@@ -36,6 +36,10 @@ A reasoning provider (Claude, GPT, or another approved model) may:
 - map approved narration;
 - explain scoring evidence;
 - propose editorial/profile changes.
+- classify music by genre, mood, energy, timing utility, brand fit, and scene/format fit when evidence exists;
+- propose music-to-story and story-to-music matches;
+- discover still-first and media-first story opportunities before voiceover exists;
+- turn future voice/transcript beats into retrieval queries over the reusable visual/music corpus;
 
 The model provider may not become the canonical owner of brand doctrine, evaluation profiles,
 approval, or production state.
@@ -82,6 +86,12 @@ Master Rahm, The Rahm Council, or global Ed rules without governed promotion.
 When Ed needs Drive, CapCut, Creator OS, or other external actions, use the governed capability
 fabric / approved connectors. Do not create provider-specific private control paths merely
 because a particular LLM client can reach a tool.
+
+
+Epidemic Music is an approved editorial catalog source for planning where available, but the
+reasoning layer must not infer rights clearance from account ownership or track availability.
+Rights/subscription/channel provenance is authoritative external/domain evidence and must be
+preserved by Creator OS before outward use. No Epidemic connector is implied by this document.
 
 ## Success criterion
 
