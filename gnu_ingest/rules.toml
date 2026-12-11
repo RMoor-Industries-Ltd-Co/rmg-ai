@@ -1,0 +1,50 @@
+# GNUVERSE media classification rules — first match wins; nothing matches => "unclassified".
+# This file only DESCRIBES where a file WOULD be filed. Routing is dry-run; no file is moved.
+#
+# match keys (all optional, all must hold):  ext, name_regex, path_prefix, min_size, max_size
+# dest placeholders: {yyyy} {mm} {dd} {name} — taken from a date in the file name when the regex
+#   captures groups y/m/d, else from the file's client_modified timestamp.
+# domain stays "unassigned" until the Founder assigns a brand/domain: ingestion never decides
+#   which business or personal domain a file belongs to (no cross-domain permission expansion).
+
+[[rule]]
+id = "phone-photo"
+category = "photo"
+match = { ext = ["jpg", "jpeg", "heic", "heif", "png", "webp", "dng"], name_regex = '^(?P<y>\d{4})(?P<m>\d{2})(?P<d>\d{2})[_-]\d{6}' }
+dest = "GNUVERSE-Intake/photos/{yyyy}/{yyyy}-{mm}/{name}"
+handoff = true
+
+[[rule]]
+id = "image"
+category = "photo"
+match = { ext = ["jpg", "jpeg", "heic", "heif", "png", "webp", "gif", "tif", "tiff", "dng", "raw"] }
+dest = "GNUVERSE-Intake/photos/{yyyy}/{yyyy}-{mm}/{name}"
+handoff = true
+
+[[rule]]
+id = "phone-video"
+category = "video"
+match = { ext = ["mp4", "mov", "m4v", "avi", "mkv"], name_regex = '^(?P<y>\d{4})(?P<m>\d{2})(?P<d>\d{2})[_-]\d{6}' }
+dest = "GNUVERSE-Intake/video/{yyyy}/{yyyy}-{mm}/{name}"
+handoff = true
+
+[[rule]]
+id = "video"
+category = "video"
+match = { ext = ["mp4", "mov", "m4v", "avi", "mkv", "webm"] }
+dest = "GNUVERSE-Intake/video/{yyyy}/{yyyy}-{mm}/{name}"
+handoff = true
+
+[[rule]]
+id = "audio"
+category = "audio"
+match = { ext = ["m4a", "mp3", "wav", "aac", "flac", "ogg"] }
+dest = "GNUVERSE-Intake/audio/{yyyy}/{yyyy}-{mm}/{name}"
+handoff = true
+
+[[rule]]
+id = "document"
+category = "document"
+match = { ext = ["pdf", "docx", "doc", "txt", "md", "pptx", "xlsx", "csv"] }
+dest = "GNUVERSE-Intake/documents/{yyyy}/{yyyy}-{mm}/{name}"
+handoff = false
