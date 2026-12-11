@@ -1,0 +1,45 @@
+# infra/gnu-ingest/docker-compose.ingest.yml — GNUVERSE media ingestion worker (GNU-DES-001).
+#
+# NOT APPLIED ANYWHERE. This is a proposed, separate compose project so the ALLEN production
+# compose (infra/docker-compose.prod.yml) is never edited to add it. Activation needs the Founder
+# approvals listed in gnu_ingest/README.md. Names only below — no secret values, ever.
+#
+#   doppler run --project gnu-ingest --config prd -- \
+#     docker compose -f infra/gnu-ingest/docker-compose.ingest.yml up -d
+name: gnu-ingest
+services:
+  gnu-ingest:
+    build:
+      context: ../..
+      dockerfile: gnu_ingest/Dockerfile
+    image: gnu-ingest:0.1.0
+    container_name: gnu-ingest
+    restart: unless-stopped
+    # No ports are published. The worker only makes outbound HTTPS calls to Dropbox.
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    cpus: 0.5
+    pids_limit: 64
+    volumes:
+      - gnu-ingest-state:/state            # SQLite state + handoff records (rebuildable from Dropbox)
+    environment:
+      # Credentials come from Doppler (project gnu-ingest). Bare names = pass the host value in.
+      - DROPBOX_APP_KEY
+      - DROPBOX_APP_SECRET
+      - DROPBOX_REFRESH_TOKEN
+      # Behaviour (safe defaults shown; override in Doppler if needed).
+      - GNU_INGEST_PATHS=${GNU_INGEST_PATHS:-/}              # allowlist; "/" + recursive=false = top-level files only
+      - GNU_INGEST_RECURSIVE=${GNU_INGEST_RECURSIVE:-false}
+      - GNU_INGEST_INTERVAL_SECONDS=${GNU_INGEST_INTERVAL_SECONDS:-300}
+      - GNU_INGEST_MAX_VERIFY_BYTES=${GNU_INGEST_MAX_VERIFY_BYTES:-524288000}
+      # GNU_INGEST_LIVE_ROUTING is intentionally absent: setting it makes the worker refuse to start.
+    healthcheck:
+      test: ["CMD", "python", "-m", "gnu_ingest", "status"]
+      interval: 5m
+      timeout: 30s
+      retries: 3
+volumes:
+  gnu-ingest-state:
